@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — single source of truth for color/typography.
+ * Do NOT hardcode hex values in components; reference these via
+ * Tailwind classes (bg-ink, text-accent, font-display, ...) instead.
+ * Values match the approved "Day transparency / Night luxury" concept.
+ */
+@theme {
+  --font-display: "Noto Kufi Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+
+  /* Night (default) */
+  --color-ink: #0e1b28;
+  --color-ink-2: #16293a;
+  --color-frost: #f2f8fa;
+  --color-frost-dim: #abc3ce;
+  --color-accent: #38c9ec;
+  --color-accent-2: #dda05c;
+  --color-border: #abc3ce33;
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-marquee2: marquee2 30s linear infinite;
+
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-100%); }
+  }
+  @keyframes marquee2 {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(0%); }
+  }
+}
+
+/*
+ * Day theme override — applied via [data-theme="day"] on <html>.
+ * Wired up by the theme toggle in Phase 4; tokens are ready now.
+ */
+[data-theme="day"] {
+  --color-ink: #f8fbfc;
+  --color-ink-2: #ffffff;
+  --color-frost: #101b27;
+  --color-frost-dim: #55707e;
+  --color-accent: #109bb8;
+  --color-accent-2: #c57830;
+  --color-border: #101b271a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
